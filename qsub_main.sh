@@ -32,4 +32,4 @@ python main.py
 # copy the outputs back to where qsub was called
 cp -r pygpc ${OUTPUTDIR}/
 
-rm -r $SCRATCHDIR/*
+clean_scratch
