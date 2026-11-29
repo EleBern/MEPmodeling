@@ -54,11 +54,11 @@ class MUAP_gpc(AbstractModel):
         # E2 = np.ones((R1.shape[0])) * 0.
         # I1 = np.ones((R1.shape[0])) * 0.05203488
         # I2 = np.ones((R1.shape[0])) * 0.
-        RC_th = np.ones((R1.shape[0])) * 2.17657914
-        MU_T = np.ones((R1.shape[0])) * 6.31090815
-        AMPAw = np.ones((R1.shape[0])) * 0.53220592
+        RC_th = np.ones((E1.shape[0])) * 2.17657914
+        MU_T = np.ones((E1.shape[0])) * 6.31090815
+        AMPAw = np.ones((E1.shape[0])) * 0.53220592
 
-        coeff_determination = np.zeros(b.shape[0])
+        coeff_determination = np.zeros(E1.shape[0])
 
         for n in range(b.shape[0]):
             # Output metric
