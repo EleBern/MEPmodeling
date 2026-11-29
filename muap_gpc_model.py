@@ -45,11 +45,11 @@ class MUAP_gpc(AbstractModel):
         # MU_T = self.p["MU_T"] 
         # AMPAw = self.p["AMPAw"] 
 
-        R1 = np.ones((R1.shape[0])) * 0.43674632
-        R2 = np.ones((R1.shape[0])) * 0.58730179
-        R3 = np.ones((R1.shape[0])) * 1.55504355
-        R4 = np.ones((R1.shape[0])) * 0.64174861
-        R5 = np.ones((R1.shape[0])) * 1.64091915
+        R1 = np.ones((E1.shape[0])) * 0.43674632
+        R2 = np.ones((E1.shape[0])) * 0.58730179
+        R3 = np.ones((E1.shape[0])) * 1.55504355
+        R4 = np.ones((E1.shape[0])) * 0.64174861
+        R5 = np.ones((E1.shape[0])) * 1.64091915
         # E1 = np.ones((R1.shape[0])) * 0.25403173
         # E2 = np.ones((R1.shape[0])) * 0.
         # I1 = np.ones((R1.shape[0])) * 0.05203488
