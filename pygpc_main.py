@@ -13,7 +13,7 @@ from gen_muaps import gen_muaps
 from ga_MEPmodel_bio import ga_MEPmodel_bio
 
 # ==========================================================================
-def run_model(subj, b, lam, R1, R2, R3, R4, R5, E1, E2, I1, I2, RC_th, MU_T, AMPAw):
+def run_model(subj, R1, R2, R3, R4, R5, E1, E2, I1, I2, RC_th, MU_T, AMPAw):
     """
     Call to the biological spinal periferal model.
 
@@ -37,11 +37,11 @@ def run_model(subj, b, lam, R1, R2, R3, R4, R5, E1, E2, I1, I2, RC_th, MU_T, AMP
     """
 
     # ----- generate MUAPs for this sample -----
-    delay = np.ones(100) * (2.35 * lam - 0.18)                                   # fixed parameter
-    _, _ = gen_muaps(n_neurons=100,
-                        amplitude=[6.28, b],                                # fix a to 6.28
-                        axonalDelay=delay,
-                        lam=lam)
+    # delay = np.ones(100) * (2.35 * lam - 0.18)                                   # fixed parameter
+    # _, _ = gen_muaps(n_neurons=100,
+    #                     amplitude=[6.28, b],                                # fix a to 6.28
+    #                     axonalDelay=delay,
+    #                     lam=lam)
 
     p = [R1, R2, R3, R4, R5, E1, E2, I1, I2, RC_th, MU_T, AMPAw]
     ref = ga_MEPmodel_bio(subj, withRC=1, AMPAweight=[], reRun=0, p_post=p)
@@ -62,5 +62,5 @@ if __name__ == '__main__':
     p_post = [0.86032462, 1.05927459, 1.57477574, 0.76463778, 9.80825998, 19.96654087, 11.40240176, 0.14947802, 0.04018722, 3.42343178, 5., 0.14387608]
 
     # Output metric
-    R2 = run_model(SUBJ, b, lam, *p_post)
+    R2 = run_model(SUBJ, *p_post)
     print(R2)
