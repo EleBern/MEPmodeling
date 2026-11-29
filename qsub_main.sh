@@ -1,8 +1,8 @@
 #!/bin/bash
 
-#PBS -l walltime=5:00:00
+#PBS -l walltime=20:00:00
 
-#PBS -l select=1:ncpus=1:mem=15gb:scratch_local=2gb  
+#PBS -l select=1:ncpus=1:mem=5gb:scratch_local=2gb  
 
 #PBS -N pygpc_test
 
