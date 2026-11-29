@@ -45,20 +45,18 @@ class MUAP_gpc(AbstractModel):
         # MU_T = self.p["MU_T"] 
         # AMPAw = self.p["AMPAw"] 
 
-        b = np.ones((R1.shape[0])) * 3.63
-        lam = np.ones((R1.shape[0])) * 150
-        R1 = np.ones((R1.shape[0]) * 0.86032462
-        R2 = np.ones((R1.shape[0])) * 1.05927459
-        R3 = np.ones((R1.shape[0])) * 1.57477574
-        R4 = np.ones((R1.shape[0])) * 0.76463778
-        R5 = np.ones((R1.shape[0])) * 9.80825998
-        # E1 = np.ones((R1.shape[0])) * 19.96654087
-        # E2 = np.ones((R1.shape[0])) * 11.40240176
-        # I1 = np.ones((R1.shape[0])) * 0.14947802
-        # I2 = np.ones((R1.shape[0])) * 0.04018722
-        RC_th = np.ones((R1.shape[0])) * 3.42343178
-        MU_T = np.ones((R1.shape[0])) * 5.
-        AMPAw = np.ones((R1.shape[0])) * 0.14387608
+        R1 = np.ones((R1.shape[0])) * 0.43674632
+        R2 = np.ones((R1.shape[0])) * 0.58730179
+        R3 = np.ones((R1.shape[0])) * 1.55504355
+        R4 = np.ones((R1.shape[0])) * 0.64174861
+        R5 = np.ones((R1.shape[0])) * 1.64091915
+        # E1 = np.ones((R1.shape[0])) * 0.25403173
+        # E2 = np.ones((R1.shape[0])) * 0.
+        # I1 = np.ones((R1.shape[0])) * 0.05203488
+        # I2 = np.ones((R1.shape[0])) * 0.
+        RC_th = np.ones((R1.shape[0])) * 2.17657914
+        MU_T = np.ones((R1.shape[0])) * 6.31090815
+        AMPAw = np.ones((R1.shape[0])) * 0.53220592
 
         coeff_determination = np.zeros(b.shape[0])
 
