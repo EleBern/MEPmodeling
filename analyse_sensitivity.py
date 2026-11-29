@@ -7,15 +7,16 @@ from h5_helpers import load_h5_to_dict
 from config_model_bio import config_model_bio
 
 subject = "1"
-input_dir = os.path.join("/home/bernasconi/Documents/Programma/fparam_distribution", "NoNoise", "SyntheticMUAPs", "S"+subject) 
-batch = os.listdir(input_dir)
+# input_dir = os.path.join("/home/bernasconi/Documents/Programma/fparam_distribution", "NoNoise", "SyntheticMUAPs", "S"+subject) 
+input_dir = os.path.join("..", '26053150[71]')
+#batch = os.listdir(input_dir)
 
-for i in [40]: # choose a random optimization run
-    file_path = os.path.join(input_dir, batch[i], "result_bio_s{0}.h5".format(subject))
-    with h5py.File(file_path, 'r') as f:
-        tmp = load_h5_to_dict(f)
-    p = tmp['p_post'].flatten()
-    R2_original = tmp['ref']['R2']
+
+file_path = os.path.join(input_dir, "result_bio_s{0}.h5".format(subject))
+with h5py.File(file_path, 'r') as f:
+    tmp = load_h5_to_dict(f)
+p = tmp['p_post'].flatten()
+R2_original = tmp['ref']['R2']
 
 def param_sweep(ref, param_name, param_index, param_range):
     R2 = np.zeros(101)
