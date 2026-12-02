@@ -104,7 +104,7 @@ for sbj in range(1, 11):
     axs[2].boxplot([I1, I2, RCth, Tmu, AMPAw], tick_labels=["I1", "I2", "RCth", "Tmu", "AMPAw"])
 
     fig.suptitle("S{0} - Fitted parameters distribution".format(subject))
-    plt.savefig(os.path.join(output_dir, "param_distribution_S{0}.png".format(subject)))
+    plt.savefig(os.path.join(output_dir, "param_distribution_zoom_S{0}.png".format(subject)))
     # plt.show()
 
     # Correlation between pararmeters
