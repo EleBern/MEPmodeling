@@ -8,8 +8,8 @@ from h5_helpers import load_h5_to_dict
 
 for sbj in range(1, 11):
     subject = str(sbj)
-    input_dir = os.path.join("/home/user/Documents/Programma/Results/fparam_distribution", "S"+subject) 
-    output_dir = os.path.join("/home/user/Documents/Programma/Results/fparam_distribution")
+    input_dir = os.path.join("/home/bernasconi/Documents/Programma/Results/fparam_distribution", "NoNoise", "SyntheticMUAPs", "S"+subject) 
+    output_dir = os.path.join("/home/bernasconi/Documents/Programma/Results/fparam_distribution", "NoNoise", "SyntheticMUAPs")
     batch = os.listdir(input_dir)
 
     R1    = np.zeros(len(batch))
