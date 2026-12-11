@@ -27,7 +27,7 @@ class MUAP_gpc(AbstractModel):
     def simulate(self, process_id=None, matlab_engine=None):
 
         # fixed settings 
-        SUBJ       = 5  # To pass as a static parameter -> self.p["SUBJ"] 
+        SUBJ       = 6  # To pass as a static parameter -> self.p["SUBJ"] 
 
         # pygpc parameters
         b   = self.p["b"]      
