@@ -4,7 +4,7 @@
 
 #PBS -l select=1:ncpus=1:mem=5gb:scratch_local=2gb  
 
-#PBS -N pygpc_S4
+#PBS -N pygpc_S5
 
 # stop the script immediately if any command fails,
 # so that errors are visible in the error file
@@ -12,7 +12,7 @@ set -e
 
 # Set directories
 export INPUTDIR=/storage/brno2/home/eb22aal/MEP_pygpc/MEPmodeling
-export OUTPUTDIR=/storage/brno2/home/eb22aal/MEP_pygpc/Results/S4_${PBS_JOBID%%.*}
+export OUTPUTDIR=/storage/brno2/home/eb22aal/MEP_pygpc/Results/S5_${PBS_JOBID%%.*}
 mkdir -p $OUTPUTDIR
 
 # load the python module
