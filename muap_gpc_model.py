@@ -62,7 +62,7 @@ class MUAP_gpc(AbstractModel):
 
         for n in range(E1.shape[0]):
             # Output metric
-            coeff_determination[n] = run_model(SUBJ, b, lam, R1[n], R2[n], R3[n], R4[n], R5[n], E1[n], E2[n], I1[n], I2[n], RC_th[n], MU_T[n], AMPAw[n])
+            coeff_determination[n] = run_model(SUBJ, b[n], lam[n], R1[n], R2[n], R3[n], R4[n], R5[n], E1[n], E2[n], I1[n], I2[n], RC_th[n], MU_T[n], AMPAw[n])
 
         coeff_determination = coeff_determination[:, np.newaxis]
 
