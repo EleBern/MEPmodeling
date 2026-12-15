@@ -1,6 +1,6 @@
 #!/bin/bash
 
-#PBS -l walltime=20:00:00
+#PBS -l walltime=40:00:00
 
 #PBS -l select=1:ncpus=1:mem=5gb:scratch_local=2gb  
 
@@ -22,7 +22,7 @@ export PATH=$PYTHONUSERBASE/bin:$PATH
 export PYTHONPATH=$PYTHONUSERBASE/lib/python3.9/site-packages:$PYTHONPATH
 
 # copy the files to the scratch directory
-cp -r ${INPUTDIR} $SCRATCHDIR
+rsync -a --exclude=pygpc ${INPUTDIR} $SCRATCHDIR
 
 # go to the scratchdir 
 cd ${SCRATCHDIR}/MEPmodeling
