@@ -6,10 +6,19 @@ from gen_DIwave import gen_DIwave
 from plot_DIwave import plot_DIwave
 from gen_kernels import gen_kernels
 from deconv_DIwave import deconv_DIwave
+import bio_constraints as bc                                    # NEW
 
-def config_model_bio(subj, withRC, AMPAweight=[]):
+def config_model_bio(subj, withRC, AMPAweight=[],
+                     constrained=True, R_anchor=True, I_limit="hand"):   # CHANGED: 3 new options
+    """
+    constrained : True  -> biologically constrained parameter set (bio_constraints.py)
+                  False -> original 7/12-parameter set, results saved as before
+    R_anchor    : True  -> fit theta (MN1 recruited at theta x RMT) instead of R(MN1)
+    I_limit     : "hand" (I <= 0.02, IPSP <~ 1 mV) or "hindlimb" (I <= 0.1, IPSP <~ 5 mV)
+    """
 
     model = {}
+    model["paramset"] = "constrained" if constrained else "legacy"   # NEW
     model["AMPAweight"] = AMPAweight
     model["withRC"] = withRC
     model["maxES"] = 5  # take first 5 spikes
@@ -87,8 +96,31 @@ def config_model_bio(subj, withRC, AMPAweight=[]):
 
     #plot_DIwave(model, ref)
 
+    # >>> NEW: intensities relative to RMT (used by the RMT anchor of R(MN1))
+    model["intensity_ratio"] = np.asarray(ref["intensities"], float) / ref["RMT"]
+    # <<< NEW
+
     # ----- search boundary-----
-    if withRC == 0:
+    if constrained:
+        # >>> NEW: biologically constrained parameter set (see bio_constraints.py)
+        if R_anchor:
+            names = ["theta", "rho"]
+            bounds = [bc.THETA_BOUNDS, bc.RHO_BOUNDS]
+        else:
+            names = ["R1", "rho"]
+            bounds = [bc.R1_BOUNDS, bc.RHO_BOUNDS]
+        if withRC == 1:
+            names += ["E", "I"]
+            bounds += [bc.E_BOUNDS, bc.I_BOUNDS[I_limit]]
+        names += ["AMPAw"]
+        bounds += [bc.AMPAW_BOUNDS]
+        boundary = np.array(bounds, dtype=float)
+        if AMPAweight is not None and len(np.atleast_1d(AMPAweight)) > 0:
+            boundary[-1, :] = np.array([1, 1]) * np.atleast_1d(AMPAweight)  # fixed value
+        model["boundarytext"] = names
+        model["fixed"] = {"RC.th": bc.RC_TH_FIXED, "MU.T": bc.TMU_FIXED}
+        # <<< NEW
+    elif withRC == 0:
         nParams = 7
         boundary = np.zeros((nParams, 2)) # [lower, upper]
         boundary[0, :] = np.array([0, 10]) # R1
@@ -124,7 +156,15 @@ def config_model_bio(subj, withRC, AMPAweight=[]):
     ref["model"] = model
 
     root = os.path.dirname(os.path.realpath(__file__))
-    if withRC == 1:
+    if constrained:
+        # >>> NEW: separate folder, so constrained fits never overwrite the original ones
+        tag = ("_anchored" if R_anchor else "") + (f"_I{I_limit}" if withRC == 1 else "")
+        folder = "bio_constrained" if withRC == 1 else "bioNoRC_constrained"
+        if AMPAweight is not None and len(np.atleast_1d(AMPAweight)) > 0:
+            tag += "[" + "_".join(f"{v:g}" for v in np.atleast_1d(AMPAweight)) + "]"
+        ref["resultname"] = os.path.join(root, "fitted_results", folder, f"result_s{subj}{tag}.h5")
+        # <<< NEW
+    elif withRC == 1:
         if AMPAweight is None or len(np.atleast_1d(AMPAweight)) == 0:
             # Free fit — no fixed AMPAweight
             ref["resultname"] = os.path.join(root, "fitted_results", "bio", f"result_bio_s{subj}.h5")
