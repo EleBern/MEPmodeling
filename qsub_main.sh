@@ -31,6 +31,6 @@ cd ${SCRATCHDIR}/MEPmodeling
 python ga_MEPmodel_bio.py 3 1
 
 # copy the outputs back to where qsub was called
-cp -r fitted_results/bio/* ${OUTPUTDIR}/
+cp -r fitted_results/bio_constrained/* ${OUTPUTDIR}/
 
 clean_scratch
